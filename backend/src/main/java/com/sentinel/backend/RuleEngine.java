@@ -13,7 +13,8 @@ public class RuleEngine {
     private static final Logger log = LoggerFactory.getLogger(RuleEngine.class);
     private final JdbcTemplate jdbc;
 
-    public RuleEngine(JdbcTemplate jdbc) { this.jdbc = jdbc; }
+    private final List<Notifier> notifiers;
+    public RuleEngine(JdbcTemplate jdbc, List<Notifier> notifiers) { this.jdbc = jdbc; this.notifiers = notifiers; }
 
     static boolean breach(String op, double v, double th) {
         return switch (op) {
@@ -66,9 +67,17 @@ public class RuleEngine {
                     "INSERT INTO incidents(rule_id, resource_id, title, severity) VALUES (?,?,?,?) RETURNING id",
                     Long.class, ruleId, rid, title, r.get("severity"));
             event(id, "OPENED", String.format("%s %s %s (value %.2f)", r.get("metric"), op, th, vals.get(0)));
+            notifyAll("\uD83D\uDD34 [" + r.get("severity") + "] " + title, String.format("%s %s %s (value %.2f)", r.get("metric"), op, th, vals.get(0)));
         } else if (!open.isEmpty() && clear) {
             jdbc.update("UPDATE incidents SET status = 'CLOSED', closed_at = now() WHERE id = ?", open.get(0));
             event(open.get(0), "CLOSED", String.format("Back to normal (value %.2f)", vals.get(0)));
+            notifyAll("\u2705 Resolved: " + r.get("name") + " on " + r.get("resource_name"), String.format("Back to normal (value %.2f)", vals.get(0)));
+        }
+    }
+
+    private void notifyAll(String title, String body) {
+        for (Notifier n : notifiers) {
+            try { n.send(title, body); } catch (Exception e) { log.warn("Notifier {} failed: {}", n.getClass().getSimpleName(), e.toString()); }
         }
     }
 
@@ -77,3 +86,4 @@ public class RuleEngine {
                 incidentId, type, message);
     }
 }
+
