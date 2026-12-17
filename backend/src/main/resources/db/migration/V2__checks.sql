@@ -1,0 +1,9 @@
+CREATE TABLE checks (
+  id BIGSERIAL PRIMARY KEY,
+  resource_id BIGINT NOT NULL REFERENCES resources(id) ON DELETE CASCADE,
+  type VARCHAR(30) NOT NULL,
+  target VARCHAR(255) NOT NULL,
+  interval_seconds INT NOT NULL DEFAULT 30,
+  enabled BOOLEAN NOT NULL DEFAULT TRUE,
+  last_run TIMESTAMPTZ
+);
