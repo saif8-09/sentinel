@@ -1,0 +1,6 @@
+body { font-family: system-ui, sans-serif; margin: 1rem; }
+.topbar, .cards { display: flex; gap: 1rem; flex-wrap: wrap; }
+.card { border: 1px solid #999; padding: 1rem; }
+.gauge { display: flex; justify-content: space-between; gap: 1rem; }
+.DOWN, .CRITICAL, .error { color: #c00; }
+.UP { color: #080; }
