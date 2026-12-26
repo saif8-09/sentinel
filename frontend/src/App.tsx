@@ -9,6 +9,7 @@ import Reports from './pages/Reports'
 import Groups from './pages/Groups'
 import Manage from './pages/Manage'
 import ResourceDetail from './pages/ResourceDetail'
+import Chaos from './pages/Chaos'
 
 export default function App() {
   const [me, setMe] = useState<Me>()
@@ -29,6 +30,7 @@ export default function App() {
         <Link to="/reports">Reports</Link>
         {admin && <Link to="/groups">Groups</Link>}
         {admin && <Link to="/manage">Manage</Link>}
+        {admin && <Link to="/chaos">Chaos lab</Link>}
         <span>{me.username} ({me.role})</span>
         <button onClick={() => { clearToken(); setMe(undefined) }}>Sign out</button>
       </header>
@@ -38,6 +40,7 @@ export default function App() {
         <Route path="/reports" element={<Reports />} />
         {admin && <Route path="/groups" element={<Groups />} />}
         {admin && <Route path="/manage" element={<Manage />} />}
+        {admin && <Route path="/chaos" element={<Chaos />} />}
         <Route path="/resources/:id" element={<ResourceDetail />} />
         <Route path="*" element={<Overview />} />
       </Routes>

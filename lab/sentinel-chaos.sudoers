@@ -1,0 +1,1 @@
+saif ALL=(root) NOPASSWD: /usr/bin/systemctl start nginx, /usr/bin/systemctl start demo-api, /usr/bin/systemctl start postgresql, /usr/bin/systemctl stop nginx, /usr/bin/systemctl stop demo-api, /usr/bin/systemctl stop postgresql
