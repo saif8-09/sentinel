@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { api, latestMetrics, type Check, type Incident, type Resource } from '../api/client'
 import { usePolling } from '../hooks/usePolling'
 
@@ -24,7 +25,7 @@ export default function Overview() {
       <div className="cards">
         {data.resources.map((r, n) => (
           <section className="card" key={r.id}>
-            <h3>{r.name}</h3>
+            <h3><Link to={"/resources/" + r.id}>{r.name}</Link></h3>
             <small>{r.address}</small>
             {['cpu', 'ram', 'disk'].map(name => (
               <div className="gauge" key={name}>
@@ -45,3 +46,4 @@ export default function Overview() {
     </main>
   )
 }
+

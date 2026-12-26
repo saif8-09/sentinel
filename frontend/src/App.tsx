@@ -3,6 +3,8 @@ import { BrowserRouter, Link, Route, Routes } from 'react-router-dom'
 import { api, clearToken, hasToken, type Me } from './api/client'
 import Login from './pages/Login'
 import Overview from './pages/Overview'
+import Incidents from './pages/Incidents'
+import ResourceDetail from './pages/ResourceDetail'
 
 export default function App() {
   const [me, setMe] = useState<Me>()
@@ -16,13 +18,17 @@ export default function App() {
   return (
     <BrowserRouter>
       <header className="topbar">
-        <Link to="/">Sentinel</Link>
+        <Link to="/">Sentinel</Link> <Link to="/incidents">Incidents</Link>
         <span>{me.username} ({me.role})</span>
         <button onClick={() => { clearToken(); setMe(undefined) }}>Sign out</button>
       </header>
       <Routes>
+        <Route path="/incidents" element={<Incidents me={me} />} />
+        <Route path="/resources/:id" element={<ResourceDetail />} />
         <Route path="*" element={<Overview />} />
       </Routes>
     </BrowserRouter>
   )
 }
+
+
