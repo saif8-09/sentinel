@@ -11,7 +11,7 @@ import org.springframework.web.server.ResponseStatusException;
 @RequestMapping("/api/incidents")
 public class IncidentController {
     private static final String COLS = "i.id, i.rule_id, i.resource_id, r.name AS resource_name, i.title, "
-            + "i.severity, i.status, i.opened_at, i.acknowledged_at, i.closed_at";
+            + "i.severity, i.status, i.opened_at, i.acknowledged_at, i.closed_at, i.root_incident_id";
     private final JdbcTemplate jdbc;
 
     public IncidentController(JdbcTemplate jdbc) { this.jdbc = jdbc; }
