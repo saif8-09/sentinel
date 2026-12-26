@@ -1,4 +1,4 @@
-import { useCallback, useState, type FormEvent } from 'react'
+import { useCallback, useEffect, useState, type FormEvent } from 'react'
 import { api } from '../api/client'
 import { usePolling } from '../hooks/usePolling'
 
@@ -74,5 +74,12 @@ function Section({ title, path, editable, fields }: (typeof SECTIONS)[number]) {
 }
 
 export default function Manage() {
-  return <main className="manage">{SECTIONS.map(s => <Section key={s.path} {...s} />)}</main>
+  const [types, setTypes] = useState(['HTTP', 'TCP', 'PING'])
+  useEffect(() => { api<string[]>('/check-types').then(setTypes).catch(() => {}) }, [])
+  return (
+    <main className="manage">
+      {SECTIONS.map(s => <Section key={s.path} {...s}
+        fields={s.path === '/checks' ? s.fields.map(f => f.name === 'type' ? { ...f, options: types } : f) : s.fields} />)}
+    </main>
+  )
 }

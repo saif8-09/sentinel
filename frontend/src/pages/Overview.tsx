@@ -37,7 +37,7 @@ export default function Overview() {
         <div>Metrics: {['cpu', 'ram', 'swap', 'disk'].map(m => <label key={m}><input type="checkbox" checked={view.metrics.includes(m)} onChange={() => save({ ...view, metrics: flip(view.metrics, m) })} />{m}</label>)}</div>
       </details>
       <div className="cards">
-        {data.resources.map((r, n) => (
+        {data.resources.map((r, n) => [r, n] as const).sort((a, b) => a[0].id - b[0].id).map(([r, n]) => (
           <section className="card" key={r.id} hidden={view.hidden.includes(r.id) || (view.group !== '' && String((r as { groupId?: number }).groupId) !== view.group)}>
             <h3><Link to={"/resources/" + r.id}>{r.name}</Link></h3>
             <small>{r.address}</small>
