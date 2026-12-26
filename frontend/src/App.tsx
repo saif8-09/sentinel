@@ -4,6 +4,7 @@ import { api, clearToken, hasToken, type Me } from './api/client'
 import Login from './pages/Login'
 import Overview from './pages/Overview'
 import Incidents from './pages/Incidents'
+import Manage from './pages/Manage'
 import ResourceDetail from './pages/ResourceDetail'
 
 export default function App() {
@@ -18,17 +19,19 @@ export default function App() {
   return (
     <BrowserRouter>
       <header className="topbar">
-        <Link to="/">Sentinel</Link> <Link to="/incidents">Incidents</Link>
+        <Link to="/">Sentinel</Link> <Link to="/incidents">Incidents</Link> {me.role === 'ROLE_ADMIN' && <Link to="/manage">Manage</Link>}
         <span>{me.username} ({me.role})</span>
         <button onClick={() => { clearToken(); setMe(undefined) }}>Sign out</button>
       </header>
       <Routes>
         <Route path="/incidents" element={<Incidents me={me} />} />
         <Route path="/resources/:id" element={<ResourceDetail />} />
+        {me.role === 'ROLE_ADMIN' && <Route path="/manage" element={<Manage />} />}
         <Route path="*" element={<Overview />} />
       </Routes>
     </BrowserRouter>
   )
 }
+
 
 
