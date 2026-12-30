@@ -2,6 +2,8 @@ package main
 
 import (
 	"bytes"
+	"crypto/tls"
+	"crypto/x509"
 	"encoding/json"
 	"flag"
 	"fmt"
@@ -81,13 +83,28 @@ func send(client *http.Client, server, token, name string, m map[string]float64)
 
 func main() {
 	host, _ := os.Hostname()
-	server := flag.String("server", "http://192.168.56.1:8080", "Sentinel backend URL")
+	server := flag.String("server", "https://192.168.56.1:8443", "Sentinel backend URL")
 	name := flag.String("name", host, "resource name registered in Sentinel")
-	token := flag.String("token", "sentinel-dev-token", "agent token")
-	interval := flag.Duration("interval", 10*time.Second, "collection interval")
+	token := flag.String("token", os.Getenv("SENTINEL_TOKEN"), "agent token (default: SENTINEL_TOKEN)")
+	ca := flag.String("ca", "/etc/sentinel-agent.crt", "server certificate to trust")
+	interval := flag.Duration("interval", time.Second, "collection interval")
 	flag.Parse()
 
-	client := &http.Client{Timeout: 5 * time.Second}
+	if *token == "" {
+		log.Fatal("no agent token: set SENTINEL_TOKEN")
+	}
+	pem, err := os.ReadFile(*ca)
+	if err != nil {
+		log.Fatalf("cannot read certificate: %v", err)
+	}
+	roots := x509.NewCertPool()
+	if !roots.AppendCertsFromPEM(pem) {
+		log.Fatalf("invalid certificate: %s", *ca)
+	}
+	client := &http.Client{
+		Timeout:   5 * time.Second,
+		Transport: &http.Transport{TLSClientConfig: &tls.Config{RootCAs: roots, MinVersion: tls.VersionTLS12}},
+	}
 	prev := &netPrev{}
 	log.Printf("agent started: resource=%s server=%s interval=%s", *name, *server, *interval)
 	for {

@@ -4,3 +4,7 @@ out/
 agent/sentinel-agent*
 
 test-security.ps1
+
+certs/
+
+agent/sentinel-agent
