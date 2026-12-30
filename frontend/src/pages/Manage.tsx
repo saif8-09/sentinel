@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState, type FormEvent } from 'react'
 import { api } from '../api/client'
 import { usePolling } from '../hooks/usePolling'
+import Discovery from '../components/Discovery'
 
 type Row = Record<string, unknown> & { id: number }
 
@@ -423,6 +424,8 @@ export default function Manage() {
             ))}
           </nav>
         </section>
+
+        <Discovery />
 
         {SECTIONS.map(section => (
             <CrudSection key={section.path} section={section} />
