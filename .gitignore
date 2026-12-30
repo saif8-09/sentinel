@@ -8,3 +8,5 @@ test-security.ps1
 certs/
 
 agent/sentinel-agent
+
+agent/sentinel-agent.exe
