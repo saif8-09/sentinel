@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom'
 import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { api } from '../api/client'
 import { usePolling } from '../hooks/usePolling'
+import Containers from '../components/Containers'
 
 const NAMES = ['cpu', 'ram', 'swap', 'disk', 'net_in_kbps', 'net_out_kbps', 'processes']
 type Point = { t: number; v: number }
@@ -55,6 +56,8 @@ export default function ResourceDetail() {
             Time-series performance graphs across compute, memory, storage, network, and process metrics.
           </p>
         </section>
+
+        <Containers id={id!} />
 
         <div className="charts-grid">
           {NAMES.map((name, n) => {

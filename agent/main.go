@@ -107,8 +107,10 @@ func main() {
 	}
 	prev := &netPrev{}
 	log.Printf("agent started: resource=%s server=%s interval=%s", *name, *server, *interval)
+	go watchContainers()
 	for {
 		m := collect(prev)
+		addContainers(m)
 		if err := send(client, *server, *token, *name, m); err != nil {
 			log.Printf("send failed: %v", err)
 		}
