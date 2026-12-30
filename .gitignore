@@ -2,3 +2,5 @@
 out/
 *.log
 agent/sentinel-agent*
+
+test-security.ps1
