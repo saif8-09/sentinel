@@ -398,6 +398,15 @@ function CrudSection({ section }: { section: SectionConfig }) {
 }
 
 export default function Manage() {
+  // check types come from the backend, so a new one appears here by itself
+  const [types, setTypes] = useState<string[]>([])
+  useEffect(() => {
+    api<string[]>('/check-types').then(setTypes).catch(() => {})
+  }, [])
+  const sections = SECTIONS.map(s => s.path === '/checks' && types.length
+      ? { ...s, fields: s.fields.map(f => f.name === 'type' ? { ...f, options: types } : f) }
+      : s)
+
   return (
       <div className="manage">
         <section className="manage-hero">
@@ -427,7 +436,7 @@ export default function Manage() {
 
         <Discovery />
 
-        {SECTIONS.map(section => (
+        {sections.map(section => (
             <CrudSection key={section.path} section={section} />
         ))}
       </div>
