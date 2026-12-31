@@ -5,6 +5,7 @@ import react from '@vitejs/plugin-react'
 export default defineConfig(({ command }) => ({
   plugins: [react()],
   server: command === 'serve' ? {
+    host: true,
     https: {
       pfx: readFileSync(process.env.SENTINEL_KEYSTORE!),
       passphrase: process.env.SENTINEL_KEYSTORE_PASSWORD,
